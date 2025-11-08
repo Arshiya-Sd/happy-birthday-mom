@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Birthday Mommy 🎂</title>
+
+<style>
+:root {
+  --rose1: #ffc7da;
+  --rose2: #ffb6c1;
+  --rose3: #ffd3e0;
+  --gold: rgba(255, 223, 186, 0.8);
+  --pink: #ff6b9a;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; font-family: "Poppins", sans-serif; color: #fff; }
+
+/* 🌸 Background and glowing border */
+body {
+  background: linear-gradient(120deg, var(--rose1), var(--rose2), var(--rose3));
+  background-size: 400% 400%;
+  animation: bg 15s ease infinite;
+}
+@keyframes bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 15px;
+  border-radius: 20px;
+  border: 4px solid var(--gold);
+  box-shadow: 0 0 25px rgba(255, 230, 150, 0.6),
+              inset 0 0 15px rgba(255, 255, 200, 0.6);
+  animation: borderGlow 8s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes borderGlow {
+  0% { box-shadow: 0 0 15px #ffeaa7, inset 0 0 10px #fff7b0; }
+  100% { box-shadow: 0 0 30px #fff0a0, inset 0 0 20px #fff0a0; }
+}
+
+/* ✨ Main Page Layout */
+#main-content {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+h1 {
+  margin: 0;
+  font-size: 3.4rem;
+  text-shadow: 0 0 30px #ff9db5, 0 0 60px var(--pink);
+  animation: glow 3.5s ease-in-out infinite;
+}
+@keyframes glow {
+  0%, 100% { text-shadow: 0 0 30px #ff9db5, 0 0 60px var(--pink); }
+  50% { text-shadow: 0 0 15px #ffc3d4, 0 0 30px #ffb6c1; }
+}
+h2 { margin: 10px 0 0; font-weight: 500; font-size: 1.6rem; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+.tagline { margin-top: 6px; font-size: 1.1rem; opacity: 0.95; font-style: italic; }
+.button-container { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+button {
+  background: rgba(255, 255, 255, 0.96);
+  color: #ff5c93;
+  border: 2px solid rgba(255, 107, 154, 0.2);
+  font-weight: 600;
+  padding: 18px 45px;
+  border-radius: 45px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  box-shadow: 0 8px 20px rgba(255, 107, 154, 0.25);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+button:hover { transform: scale(1.08); box-shadow: 0 0 25px #ffb6c1, 0 0 45px #ffc1d6; }
+
+/* 🌸 Falling petals */
+.petal {
+  position: fixed;
+  top: -10vh;
+  font-size: 22px;
+  opacity: 0.75;
+  z-index: 3;
+  animation: fall 10s linear forwards;
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* 🎀 Curtain */
+#curtain {
+  position: fixed; inset: 0; display: none;
+  background: linear-gradient(180deg, #ff8fa3 0%, #ff6b9a 70%, #ff9db5 100%);
+  color: #fff; text-align: center; z-index: 5;
+  align-items: center; justify-content: center; flex-direction: column;
+}
+#curtain.show { display: flex; animation: drop 1.8s ease forwards; }
+@keyframes drop { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+#balloons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 10px; }
+.balloon { font-size: 3.2rem; cursor: pointer; transition: transform 0.2s; user-select: none; }
+.balloon:hover { transform: scale(1.15); }
+
+/* 💌 Letter */
+#letterPage {
+  position: fixed; inset: 0;
+  background: #f8f4e8 url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+  background-size: cover;
+  z-index: 10;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 20px;
+  color: #5b4636;
+  font-family: Georgia, serif;
+  overflow-y: auto;
+}
+.letter-content {
+  width: min(720px, 88vw);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 12px; padding: 28px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+  font-size: 1.1rem; line-height: 1.7; white-space: pre-wrap;
+  display: none;
+}
+.typewriter { border-right: 3px solid #b08968; animation: blink 1s steps(2, end) infinite; }
+@keyframes blink { 50% { border-color: transparent; } }
+
+.goBackBtn {
+  position: fixed; right: 20px; bottom: 20px;
+  background: #fff; color: #b36b3b;
+  border: none; padding: 10px 20px; border-radius: 20px;
+  font-weight: 700; box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer; z-index: 999;
+}
+
+/* Confetti + sparkles + mouse trail */
+.confetti { position: fixed; top: -12px; width: 10px; height: 10px; border-radius: 2px; z-index: 1200; opacity: 0.95; }
+.sparkle { position: fixed; width: 6px; height: 6px; border-radius: 50%; z-index: 1200;
+  background: white; box-shadow: 0 0 10px white, 0 0 25px gold; opacity: 0; animation: sp 2s infinite; }
+@keyframes sp { 0%,100%{opacity:0;transform:scale(.5);} 50%{opacity:1;transform:scale(1.2);} }
+.mouse-sparkle { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff, #ffd6e9);
+  box-shadow: 0 0 10px white, 0 0 20px pink; animation: trail 1s ease-out forwards; }
+@keyframes trail { to { transform: scale(0.5); opacity: 0; } }
+
+/* 🖼 Polaroid Gallery */
+#photoGallery {
+  position: fixed; inset: 0;
+  display: none; z-index: 20;
+  background: linear-gradient(to bottom right, #fff0f5, #ffe6f0);
+  justify-content: center; align-items: center;
+  flex-wrap: wrap; gap: 20px; padding: 40px;
+  overflow-y: auto;
+}
+.polaroid {
+  width: 200px; height: 230px; background: white; padding: 8px; border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15); position: relative; cursor: pointer;
+  display: flex; justify-content: center; align-items: center;
+  transition: transform 0.5s;
+}
+.polaroid img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: none; }
+.polaroid span { font-size: 2rem; color: #ff6b9a; }
+.polaroid.revealed img { display: block; }
+.polaroid.revealed span { display: none; }
+/* 📸 Polaroid Style */
+.polaroid {
+  width: 180px;
+  height: 230px;
+  background: #fff;
+  border: 4px solid #f6cadd;
+  border-radius: 10px;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  padding: 8px;
+  transform: rotate(calc(-5deg + 10deg * var(--r, 0)));
+  cursor: pointer;
+  transition: transform 0.4s, box-shadow 0.4s;
+  position: relative;
+}
+.polaroid img {
+  width: 100%;
+  height: 85%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.polaroid span {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #ff6b9a;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+}
+.polaroid:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 25px rgba(255, 107, 154, 0.3);
+}
+
+
+/* 💐 Realistic Bouquet Style */
+#realBouquet.show {
+  opacity: 1;
+  transform: scale(1);
+  filter: drop-shadow(0 0 20px rgba(255, 182, 193, 0.6));
+}
+.bowBtn {
+  margin-top: 15px;
+  background: linear-gradient(145deg, #ff7aa0, #ff4f81);
+  color: white;
+  font-weight: 700;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  font-size: 1.1rem;
+  transition: 0.3s;
+}
+.bowBtn:hover { transform: scale(1.1); box-shadow: 0 0 25px #ffb6c1; }
+#realBouquet.show {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+/* 🎀 Birthday Room Decorations */
+#cakeRoom {
+  position: relative;
+  background: radial-gradient(circle at center, #fff6fa, #ffdbe9, #ffcfe0);
+  box-shadow: inset 0 0 40px rgba(255, 182, 193, 0.5);
+  overflow: hidden;
+}
+
+/* 🌸 Birthday Room Decorations */
+#cakeRoom {
+  position: relative;
+  background: radial-gradient(circle at center, #fff6fa, #ffdbe9, #ffcfe0);
+  box-shadow: inset 0 0 40px rgba(255, 182, 193, 0.5);
+  overflow: hidden;
+}
+
+/* 🎀 Multi-color Garland */
+#cakeRoom::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 110px;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      #ffb6c1 0 12px,
+      transparent 12px 24px
+    ),
+    repeating-linear-gradient(
+      225deg,
+      #fddde6 0 12px,
+      transparent 12px 24px
+    );
+  background-size: 100px 100px;
+  background-position: center top;
+  mask: linear-gradient(to bottom, rgba(0,0,0,1), rgba(0,0,0,0.3));
+  border-bottom: 3px dotted #ff99b8;
+  animation: sway 3s ease-in-out infinite alternate;
+  z-index: 2;
+  opacity: 1;
+}
+@keyframes sway {
+  0% { transform: rotate(1deg) translateY(0); }
+  100% { transform: rotate(-1deg) translateY(3px); }
+}
+
+/* 🎈 Floating Balloons */
+.balloon-float {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.85;
+  animation: floatUp 12s ease-in infinite;
+  z-index: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 150, 200, 0.5));
+}
+@keyframes floatUp {
+  0%   { transform: translateY(100vh) scale(0.9); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-150px) scale(1.1); opacity: 0; }
+}
+
+/* ✨ Soft sparkle overlay */
+.sparkle-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3), transparent 70%);
+  animation: sparklePulse 4s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes sparklePulse {
+  0% { opacity: 0.2; }
+  100% { opacity: 0.6; }
+}
+
+
+
+
+
+/* Sparkle effect overlay */
+.sparkle-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.2), transparent 70%);
+  animation: sparklePulse 4s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes sparklePulse {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+
+/* Only flames flicker */
+#candles .flame {
+  animation: flicker 0.3s infinite alternate;
+  transform-origin: center bottom;
+}
+
+/* Flame flicker animation */
+@keyframes flicker {
+  0% { transform: scale(1) translateY(0); opacity: 1; }
+  50% { transform: scale(1.1) translateY(-1px); opacity: 0.8; }
+  100% { transform: scale(0.95) translateY(1px); opacity: 1; }
+}
+
+#candles .flame {
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+  animation: flicker 0.3s infinite alternate;
+  transform-origin: center bottom;
+}
+
+
+
+</style>
+</head>
+
+<body>
+<section id="main-content">
+  <h1>Happy Birthday Mommy!</h1>
+  <h2>You’re our Queen 👑</h2>
+  <div class="tagline">“The woman who makes our world beautiful.”</div>
+  <div class="button-container">
+    <button id="grandBtn">🎈 Pop It</button>
+    <button id="letterBtn">💌 Read Digital Letter</button>
+    <button id="photosBtn">📸 View Family Photos</button>
+    <button id="bouquetBtn">💐 Bouquet & Music</button>
+  </div>
+</section>
+
+<section id="curtain">
+  <h1>🎂 Happy Birthday Mommy! 🎈</h1>
+  <p>39 years young — and your heart still shines brighter than any sparkle 🌸</p>
+  <p style="font-size:1.1rem;">💖 Pop the balloons to see why we love you 💖</p>
+  <div id="balloons">
+    <span class="balloon">🎈</span><span class="balloon">🎈</span>
+    <span class="balloon">🎈</span><span class="balloon">🎈</span>
+    <span class="balloon">🎈</span><span class="balloon">🎈</span>
+  </div>
+  <button class="goBackBtn" id="goBackCurtain">↩ Go Back</button>
+</section>
+
+<section id="letterPage">
+  <div class="letter-content" id="letterText"></div>
+  <button class="goBackBtn" id="goBackLetter">↩ Go Back</button>
+</section>
+<!-- PHOTO GALLERY SECTION -->
+<section id="photoGallery" style="
+  position: fixed;
+  inset: 0;
+  background: #ffe6ef;
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+  padding: 40px 20px;
+  text-align: center;
+  z-index: 10;
+  gap: 20px;
+">
+</section>
+
+
+<!-- 💐 Realistic Bouquet Section -->
+<section id="bouquetSection" style="
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #fff0f8, #ffd6e8);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 30;
+  text-align: center;
+">
+  <!-- Realistic bouquet image -->
+  <img id="realBouquet" src="./assets/bouquet.png" alt="Bouquet"
+       style="width: 420px; max-width: 85vw; opacity: 0; transform: scale(0.8); transition: all 1.8s ease;">
+
+  <!-- Message text -->
+  <h2 id="bouquetMessage" style="margin-top: 25px; font-size: 2rem; color: #d94f87;
+      text-shadow: 0 0 15px #ffb6c1; font-family: 'Dancing Script', cursive;">
+      For you, Dr. Asha mam 💖
+  </h2>
+
+  <!-- Buttons -->
+  <button id="openGiftBtn" class="bowBtn"
+    style="margin-top: 15px; background: #ff6b9a; color: white; border: none;
+           padding: 12px 28px; border-radius: 30px; font-size: 1.1rem;
+           box-shadow: 0 5px 15px rgba(255, 107, 154, 0.3);
+           cursor: pointer; transition: transform 0.3s;">
+    🎀 Open Gift
+  </button>
+
+  <button class="goBackBtn" id="goBackBouquet"
+    style="position: fixed; right: 20px; bottom: 20px; background: white; color: #ff6b9a;
+           border: none; padding: 10px 20px; border-radius: 20px;
+           font-weight: 700; box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+           cursor: pointer;">
+    ↩ Go Back
+  </button>
+</section>
+
+
+
+
+<audio id="galleryMusic" src="./assets/mom_gallery.mp3" loop></audio>
+
+
+
+<!-- 🎂 CAKE ROOM -->
+<section id="cakeRoom" style="
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #fff6fa, #ffdbe9, #ffcfe0);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 40;
+  text-align: center;
+">
+  <h1 id="cakeMessage" style="font-size: 2rem; color: #ff5c93; text-shadow: 0 0 15px #ffd6e8;">
+    Blow the candles in 10 seconds! 🎂
+  </h1>
+  <div id="countdown" style="font-size: 3rem; font-weight: bold; color: #d94f87; margin: 20px 0;">10</div>
+  <div style="position: relative;">
+    <img id="birthdayCake" src="./assets/cake.png" alt="Birthday Cake"
+         style="width: 420px; max-width: 85vw; opacity: 0; transform: scale(0.8); transition: all 1.8s ease;">
+    <div id="candles" style="position:absolute; top:0; left:0; width:100%; height:100%;"></div>
+  </div>
+  <button class="goBackBtn" id="goBackCake">↩ Go Back</button>
+</section>
+
+<audio id="cakeMusic" src="./assets/happy_birthday.mp3"></audio>
+<script>
+alert("✨ Welcome Mom! Click OK to reveal your surprise! 💖");
+
+const main = document.getElementById('main-content'),
+      curtain = document.getElementById('curtain'),
+      letterPage = document.getElementById('letterPage'),
+      photoGallery = document.getElementById('photoGallery');
+
+/* 🌸 Falling petals */
+function createPetal() {
+  const petal = document.createElement('div');
+  petal.classList.add('petal');
+  petal.textContent = ['🌸','🌷','💮','🌺'][Math.floor(Math.random() * 4)];
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.animationDuration = 6 + Math.random() * 5 + 's';
+  document.body.appendChild(petal);
+  setTimeout(() => petal.remove(), 11000);
+}
+setInterval(createPetal, 300);
+
+/* ✨ Mouse trail */
+document.addEventListener('mousemove', e => {
+  const s = document.createElement('div');
+  s.className = 'mouse-sparkle';
+  s.style.left = e.pageX + 'px';
+  s.style.top = e.pageY + 'px';
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 1000);
+});
+
+/* 🎊 Confetti + sparkles */
+function confettiBurst() {
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 70%)`;
+    const size = 6 + Math.random() * 10;
+    c.style.width = size + 'px';
+    c.style.height = size + 'px';
+    document.body.appendChild(c);
+    c.animate(
+      [
+        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: `translateY(${window.innerHeight + 40}px) rotate(720deg)`, opacity: 0 }
+      ],
+      { duration: 2600 + Math.random() * 1600, easing: 'ease-in', fill: 'forwards' }
+    );
+    setTimeout(() => c.remove(), 4200);
+  }
+}
+function sparkleField(n=40) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 4000);
+  }
+}
+
+/* 🎁 Curtain Button */
+const grandBtn = document.getElementById('grandBtn'),
+      goBackCurtain = document.getElementById('goBackCurtain');
+grandBtn.addEventListener('click', () => {
+  curtain.classList.add('show');
+  curtain.style.display = 'flex';
+  main.style.display = 'none';
+  setTimeout(() => { confettiBurst(); sparkleField(); }, 1500);
+});
+goBackCurtain.addEventListener('click', () => {
+  curtain.classList.remove('show');
+  curtain.style.display = 'none';
+  main.style.display = 'flex';
+});
+
+/* 🎈 Balloons logic */
+const balloonsWrap = document.getElementById('balloons');
+const reasons = [
+  "You make home feel like heaven 🏡",
+  "You taught us how to love and laugh 💕",
+  "Your hugs are our safe place 🤗",
+  "You make every day brighter 🌞",
+  "You’re our best friend forever 💖",
+  "You always put love in everything you do 🌷"
+];
+let popped = 0;
+function attachBalloonClicks() {
+  document.querySelectorAll('.balloon').forEach((b, i) => {
+    b.addEventListener('click', () => {
+      b.style.transform = 'scale(0)';
+      setTimeout(() => b.remove(), 300);
+      showReason(i);
+      popped++;
+      if (popped === reasons.length) {
+        setTimeout(() => { rebuildBalloons(); popped = 0; }, 3500);
+      }
+    }, { once: true });
+  });
+}
+function showReason(i) {
+  const m = document.createElement('div');
+  m.textContent = reasons[i];
+  Object.assign(m.style, {
+    position: 'absolute', left: '50%', top: '72%', transform: 'translateX(-50%)',
+    background: 'rgba(255,255,255,0.95)', color: '#ff6b9a',
+    padding: '10px 24px', borderRadius: '24px', fontWeight: '700',
+    fontFamily: '"Comic Neue", cursive', boxShadow: '0 2px 10px rgba(0,0,0,0.2)', zIndex: '1001'
+  });
+  curtain.appendChild(m);
+  setTimeout(() => m.remove(), 2500);
+}
+function rebuildBalloons() {
+  balloonsWrap.innerHTML = '';
+  for (let i = 0; i < 6; i++) {
+    const s = document.createElement('span');
+    s.className = 'balloon';
+    s.textContent = '🎈';
+    balloonsWrap.appendChild(s);
+  }
+  attachBalloonClicks();
+}
+attachBalloonClicks();
+
+/* 💌 Letter */
+const letterBtn = document.getElementById('letterBtn'),
+      letterText = document.getElementById('letterText'),
+      goBackLetter = document.getElementById('goBackLetter');
+const fullLetter = `Dear Mommy,
+
+From the moment I opened my eyes in this world,
+you’ve been my sunshine, my strength, and my home.
+
+You taught me how to smile even when life feels heavy,
+how to care deeply, and how to love endlessly.
+
+Every small thing you do — your laughter, your warm hands, your patience —
+is what makes my world safe and beautiful.
+
+Mommy, I also want to say I’m really sorry...
+Sometimes I say or do things that hurt you —
+but I promise they were never from my heart.
+I’m still learning, still growing, and I know I make mistakes.
+But please know that I love you more than anything,
+and I would never want to make you sad, not even for a moment. 💗
+
+No words can thank you enough for all that you’ve given me,
+but I hope this little letter reminds you
+that I’ll always be your Sadi 😂 —
+the one who loves you more than anything in the world. 💖
+
+Happy Birthday, my forever queen 👑
+
+With endless love,
+Ammu 🌷`;
+letterBtn.addEventListener('click', () => {
+  main.style.display = 'none'; curtain.style.display = 'none';
+  letterPage.style.display = 'flex';
+  letterText.style.display = 'block';
+  letterText.innerHTML = '<span class="typewriter"></span>';
+  sparkleField(30);
+  typeWriter(fullLetter, letterText, 28);
+  goBackLetter.style.display = 'block';
+});
+function typeWriter(text, el, speed = 26) {
+  let i = 0;
+  const tick = setInterval(() => {
+    el.innerHTML = text.substring(0, i) + '<span class="typewriter"></span>';
+    i++;
+    if (i > text.length) clearInterval(tick);
+  }, speed);
+}
+goBackLetter.addEventListener('click', () => {
+  letterPage.style.display = 'none';
+  main.style.display = 'flex';
+});
+
+/* 📸 Photos (Polaroid Gallery) */
+const photosBtn = document.getElementById("photosBtn");
+const galleryMusic = document.getElementById("galleryMusic");
+
+const images = [
+  "mom1.jpg","mom2.jpg","grandparents_mom.jpg","mom3.jpg","mom4.jpg","mom_bro.jpg",
+  "mom5.jpg","mom6.jpg","mom7.jpg","mom8.jpg",
+  "mom9.jpg","mom10.jpg","mom11.jpg","mom12.jpg",
+  "grandma_mom.jpg","dad_mom.jpg","bro_mom.jpg",
+  "me_mom.jpg","us1.jpg","us2.jpg"
+];
+
+photosBtn.addEventListener("click", () => {
+  main.style.display = "none";
+  photoGallery.style.display = "flex";
+  photoGallery.innerHTML = "";
+
+  const message = document.createElement("h2");
+  message.textContent = "Tap each Polaroid to reveal a memory 💗";
+  Object.assign(message.style, {
+    width: "100%", textAlign: "center", color: "#ff6b9a",
+    fontFamily: "'Poppins', sans-serif", marginBottom: "20px"
+  });
+  photoGallery.appendChild(message);
+
+  galleryMusic.currentTime = 0;
+  galleryMusic.volume = 0;
+  galleryMusic.play().catch(() => {});
+  let fadeIn = setInterval(() => {
+    if (galleryMusic.volume < 0.7) galleryMusic.volume += 0.05;
+    else clearInterval(fadeIn);
+  }, 200);
+
+  images.forEach(src => {
+    const p = document.createElement("div");
+    p.className = "polaroid";
+    const img = document.createElement("img");
+    img.src = `./assets/${src}`;
+    const heart = document.createElement("span");
+    heart.textContent = "💗";
+    p.appendChild(img);
+    p.appendChild(heart);
+    p.addEventListener("click", () => {
+      p.classList.add("revealed");
+      softConfetti();
+    });
+    photoGallery.appendChild(p);
+  });
+
+  const back = document.createElement("button");
+  back.textContent = "↩ Go Back";
+  back.className = "goBackBtn";
+  back.addEventListener("click", () => {
+    let fadeOut = setInterval(() => {
+      if (galleryMusic.volume > 0.05) galleryMusic.volume -= 0.05;
+      else {
+        clearInterval(fadeOut);
+        galleryMusic.pause();
+        galleryMusic.volume = 0.7;
+      }
+    }, 200);
+    photoGallery.style.display = "none";
+    main.style.display = "flex";
+  });
+  photoGallery.appendChild(back);
+});
+
+function softConfetti() {
+  for (let i = 0; i < 35; i++) {
+    const c = document.createElement("div");
+    c.classList.add("confetti");
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.top = "-10px";
+    c.style.width = Math.random() * 8 + 6 + "px";
+    c.style.height = c.style.width;
+    c.style.opacity = 0.9;
+    c.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 75%)`;
+    c.style.borderRadius = "3px";
+    document.body.appendChild(c);
+    c.animate(
+      [
+        { transform: "translateY(0) rotate(0deg)", opacity: 1 },
+        { transform: `translate(${(Math.random() - 0.5) * 200}px, ${window.innerHeight + 80}px) rotate(${360 + Math.random() * 720}deg)`, opacity: 0 }
+      ],
+      { duration: 5000 + Math.random() * 2000, easing: "ease-out", fill: "forwards" }
+    );
+    setTimeout(() => c.remove(), 7000);
+  }
+}
+
+/* 💐 Bouquet & Cake Logic */
+const bouquetBtn = document.getElementById("bouquetBtn");
+const bouquetSection = document.getElementById("bouquetSection");
+const goBackBouquet = document.getElementById("goBackBouquet");
+const openGiftBtn = document.getElementById("openGiftBtn");
+const realBouquet = document.getElementById("realBouquet");
+const cakeRoom = document.getElementById("cakeRoom");
+const cakeMusic = document.getElementById("cakeMusic");
+const goBackCake = document.getElementById("goBackCake");
+const cakeImg = document.getElementById("birthdayCake");
+const countdownDisplay = document.getElementById("countdown");
+const candlesContainer = document.getElementById("candles");
+
+bouquetBtn.addEventListener("click", () => {
+  main.style.display = "none";
+  bouquetSection.style.display = "flex";
+  setTimeout(() => realBouquet.classList.add("show"), 500);
+  confettiBurst();
+  sparkleField(25);
+});
+
+goBackBouquet.addEventListener("click", () => {
+  bouquetSection.style.display = "none";
+  realBouquet.classList.remove("show");
+  main.style.display = "flex";
+});
+
+openGiftBtn.addEventListener("click", () => {
+  alert("🎂 A sweet surprise is coming next — get ready to blow the candles!");
+  setTimeout(() => {
+    bouquetSection.style.display = "none";
+    realBouquet.classList.remove("show");
+    cakeRoom.style.display = "flex";
+    cakeImg.style.opacity = "0";
+    cakeImg.style.transform = "scale(0.8)";
+    setTimeout(() => {
+      cakeImg.style.opacity = "1";
+      cakeImg.style.transform = "scale(1)";
+      setTimeout(() => {
+        addCandles();
+        startCountdown();
+      }, 800);
+    }, 500);
+  }, 600);
+});
+
+function addCandles() {
+  candlesContainer.innerHTML = "";
+  const candleCount = 4;
+  for (let i = 0; i < candleCount; i++) {
+    const candle = document.createElement("div");
+    candle.style.width = "12px";
+    candle.style.height = "45px";
+    candle.style.background = "#fff5d9";
+    candle.style.borderRadius = "4px";
+    candle.style.position = "absolute";
+    candle.style.bottom = "260px";
+    candle.style.left = `${33 + i * 9}%`;
+    candle.style.boxShadow = "0 0 10px gold";
+
+    const flame = document.createElement("div");
+    flame.classList.add("flame");
+    flame.style.width = "12px";
+    flame.style.height = "16px";
+    flame.style.background = "radial-gradient(circle, #ffcf4d, #ff6b6b)";
+    flame.style.borderRadius = "50%";
+    flame.style.position = "absolute";
+    flame.style.top = "-18px";
+    flame.style.left = "-2px";
+    flame.style.animation = "flicker 0.3s infinite alternate";
+    flame.style.boxShadow = "0 0 12px 4px rgba(255,200,0,0.8)";
+    candle.appendChild(flame);
+    candlesContainer.appendChild(candle);
+  }
+}
+
+function startCountdown() {
+  let counter = 10;
+  countdownDisplay.textContent = counter;
+  const timer = setInterval(() => {
+    counter--;
+    if (counter > 0) {
+      countdownDisplay.textContent = counter;
+    } else if (counter === 0) {
+      countdownDisplay.textContent = "Blow! 💨";
+      blowCandles();
+    } else {
+      clearInterval(timer);
+    }
+  }, 1000);
+}
+
+function blowCandles() {
+  const flames = document.querySelectorAll("#candles .flame");
+  if (flames.length === 0) return;
+  flames.forEach(flame => {
+    void flame.offsetWidth;
+    flame.style.transition = "opacity 1.5s ease-out, transform 1.5s ease-out";
+    flame.style.opacity = "0";
+    flame.style.transform = "translateY(-15px) scale(0.3)";
+    flame.style.boxShadow = "none";
+    flame.style.filter = "blur(3px)";
+  });
+  setTimeout(() => {
+    flames.forEach(f => f.remove());
+    confettiBurst();
+    sparkleField(50);
+    cakeMusic.play();
+  }, 1600);
+}
+
+goBackCake.addEventListener("click", () => {
+  cakeRoom.style.display = "none";
+  main.style.display = "flex";
+  cakeMusic.pause();
+  cakeMusic.currentTime = 0;
+});
+
+/* 🌟 Add sparkle overlay once */
+const sparkleLayer = document.createElement("div");
+sparkleLayer.className = "sparkle-overlay";
+cakeRoom.appendChild(sparkleLayer);
+</script>
+
+</body>
+</html>
